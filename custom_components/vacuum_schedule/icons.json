@@ -1,0 +1,14 @@
+{
+  "services": {
+    "add_schedule": { "service": "mdi:calendar-plus" },
+    "update_schedule": { "service": "mdi:calendar-edit" },
+    "delete_schedule": { "service": "mdi:calendar-remove" },
+    "has_run": { "service": "mdi:robot-vacuum" },
+    "has_announced": { "service": "mdi:bullhorn" },
+    "get_room_names": { "service": "mdi:format-list-bulleted" },
+    "get_rooms": { "service": "mdi:floor-plan" },
+    "add_room": { "service": "mdi:plus-box" },
+    "update_room": { "service": "mdi:pencil-box" },
+    "delete_room": { "service": "mdi:minus-box" }
+  }
+}

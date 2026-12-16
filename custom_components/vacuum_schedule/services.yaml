@@ -1,0 +1,157 @@
+add_schedule:
+  target:
+    entity:
+      integration: vacuum_schedule
+      domain: sensor
+  fields:
+    enabled:
+      required: false
+      selector: {"boolean": {}}
+    day_of_week:
+      required: true
+      selector: {"select": {"options": ["sun", "mon", "tue", "wed", "thu", "fri", "sat"], "translation_key": "day_of_week"}}
+    run_time:
+      required: true
+      selector: {"time": {}}
+    run_window:
+      required: false
+      selector: {"number": {"min": 1, "max": 1440, "unit_of_measurement": "min", "mode": "box"}}
+    announce_offset:
+      required: false
+      selector: {"number": {"min": 0, "max": 1440, "unit_of_measurement": "min", "mode": "box"}}
+    announcement:
+      required: false
+      selector: {"text": {"multiline": true}}
+    room_name:
+      required: true
+      selector: {"text": {}}
+    clean_mode:
+      required: true
+      selector: {"select": {"options": ["Vac", "Mop", "Vac+Mop"]}}
+    vac_frequency:
+      required: false
+      selector: {"number": {"min": 1, "max": 52, "unit_of_measurement": "weeks", "mode": "box"}}
+    mop_frequency:
+      required: false
+      selector: {"number": {"min": 1, "max": 52, "unit_of_measurement": "weeks", "mode": "box"}}
+
+update_schedule:
+  target:
+    entity:
+      integration: vacuum_schedule
+      domain: sensor
+  fields:
+    schedule_id:
+      required: true
+      selector: {"text": {}}
+    enabled:
+      required: false
+      selector: {"boolean": {}}
+    day_of_week:
+      required: false
+      selector: {"select": {"options": ["sun", "mon", "tue", "wed", "thu", "fri", "sat"], "translation_key": "day_of_week"}}
+    run_time:
+      required: false
+      selector: {"time": {}}
+    run_window:
+      required: false
+      selector: {"number": {"min": 1, "max": 1440, "unit_of_measurement": "min", "mode": "box"}}
+    announce_offset:
+      required: false
+      selector: {"number": {"min": 0, "max": 1440, "unit_of_measurement": "min", "mode": "box"}}
+    announcement:
+      required: false
+      selector: {"text": {"multiline": true}}
+    room_name:
+      required: false
+      selector: {"text": {}}
+    clean_mode:
+      required: false
+      selector: {"select": {"options": ["Vac", "Mop", "Vac+Mop"]}}
+    vac_frequency:
+      required: false
+      selector: {"number": {"min": 1, "max": 52, "unit_of_measurement": "weeks", "mode": "box"}}
+    mop_frequency:
+      required: false
+      selector: {"number": {"min": 1, "max": 52, "unit_of_measurement": "weeks", "mode": "box"}}
+
+delete_schedule:
+  target:
+    entity:
+      integration: vacuum_schedule
+      domain: sensor
+  fields:
+    schedule_id:
+      required: true
+      selector: {"text": {}}
+
+has_run:
+  target:
+    entity:
+      integration: vacuum_schedule
+      domain: sensor
+  fields:
+    schedule_id:
+      required: true
+      selector: {"text": {}}
+
+has_announced:
+  target:
+    entity:
+      integration: vacuum_schedule
+      domain: sensor
+  fields:
+    schedule_id:
+      required: true
+      selector: {"text": {}}
+
+get_room_names:
+  target:
+    entity:
+      integration: vacuum_schedule
+      domain: sensor
+
+get_rooms:
+  target:
+    entity:
+      integration: vacuum_schedule
+      domain: sensor
+
+add_room:
+  target:
+    entity:
+      integration: vacuum_schedule
+      domain: sensor
+  fields:
+    room_name:
+      required: true
+      selector: {"text": {}}
+    segment:
+      required: true
+      selector: {"number": {"min": 0, "max": 100000, "mode": "box"}}
+
+update_room:
+  target:
+    entity:
+      integration: vacuum_schedule
+      domain: sensor
+  fields:
+    room_number:
+      required: true
+      selector: {"number": {"min": 1, "max": 100000, "mode": "box"}}
+    room_name:
+      required: false
+      selector: {"text": {}}
+    segment:
+      required: false
+      selector: {"number": {"min": 0, "max": 100000, "mode": "box"}}
+
+delete_room:
+  target:
+    entity:
+      integration: vacuum_schedule
+      domain: sensor
+  fields:
+    room_number:
+      required: true
+      selector: {"number": {"min": 1, "max": 100000, "mode": "box"}}

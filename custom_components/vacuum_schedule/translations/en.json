@@ -1,0 +1,224 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a vacuum",
+        "data": {
+          "vacuum": "Vacuum",
+          "run_buffer": "Run buffer"
+        },
+        "data_description": {
+          "vacuum": "The vacuum to schedule.",
+          "run_buffer": "Minimum minutes between two runs of this vacuum on the same day."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This vacuum already has a schedule."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vacuum Schedule options",
+        "data": {
+          "run_buffer": "Run buffer"
+        },
+        "data_description": {
+          "run_buffer": "Minimum minutes between two runs of this vacuum on the same day."
+        }
+      }
+    }
+  },
+  "selector": {
+    "day_of_week": {
+      "options": {
+        "sun": "Sunday",
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday"
+      }
+    }
+  },
+  "services": {
+    "add_schedule": {
+      "name": "Add schedule",
+      "description": "Adds a schedule entry for a vacuum. Returns the new entry.",
+      "fields": {
+        "enabled": {
+          "name": "Enabled",
+          "description": "Whether the entry runs."
+        },
+        "day_of_week": {
+          "name": "Day of week",
+          "description": "The day the run happens."
+        },
+        "run_time": {
+          "name": "Run time",
+          "description": "When the run should start."
+        },
+        "run_window": {
+          "name": "Run window",
+          "description": "Minutes after the run time that the run may still start."
+        },
+        "announce_offset": {
+          "name": "Announce offset",
+          "description": "Minutes before the run to announce it. 0 means no announcement."
+        },
+        "announcement": {
+          "name": "Announcement",
+          "description": "The announcement text."
+        },
+        "room_name": {
+          "name": "Room name",
+          "description": "The room's name."
+        },
+        "clean_mode": {
+          "name": "Clean mode",
+          "description": "Vac, Mop or Vac+Mop."
+        },
+        "vac_frequency": {
+          "name": "Vac frequency",
+          "description": "Vacuum every N weeks."
+        },
+        "mop_frequency": {
+          "name": "Mop frequency",
+          "description": "Mop every N weeks."
+        }
+      }
+    },
+    "update_schedule": {
+      "name": "Update schedule",
+      "description": "Changes a schedule entry's settings. Returns the updated entry.",
+      "fields": {
+        "schedule_id": {
+          "name": "Schedule ID",
+          "description": "The schedule entry's ID."
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": "Whether the entry runs."
+        },
+        "day_of_week": {
+          "name": "Day of week",
+          "description": "The day the run happens."
+        },
+        "run_time": {
+          "name": "Run time",
+          "description": "When the run should start."
+        },
+        "run_window": {
+          "name": "Run window",
+          "description": "Minutes after the run time that the run may still start."
+        },
+        "announce_offset": {
+          "name": "Announce offset",
+          "description": "Minutes before the run to announce it. 0 means no announcement."
+        },
+        "announcement": {
+          "name": "Announcement",
+          "description": "The announcement text."
+        },
+        "room_name": {
+          "name": "Room name",
+          "description": "The room's name."
+        },
+        "clean_mode": {
+          "name": "Clean mode",
+          "description": "Vac, Mop or Vac+Mop."
+        },
+        "vac_frequency": {
+          "name": "Vac frequency",
+          "description": "Vacuum every N weeks."
+        },
+        "mop_frequency": {
+          "name": "Mop frequency",
+          "description": "Mop every N weeks."
+        }
+      }
+    },
+    "delete_schedule": {
+      "name": "Delete schedule",
+      "description": "Deletes a schedule entry.",
+      "fields": {
+        "schedule_id": {
+          "name": "Schedule ID",
+          "description": "The schedule entry's ID."
+        }
+      }
+    },
+    "has_run": {
+      "name": "Has run",
+      "description": "Records that a scheduled run happened now.",
+      "fields": {
+        "schedule_id": {
+          "name": "Schedule ID",
+          "description": "The schedule entry's ID."
+        }
+      }
+    },
+    "has_announced": {
+      "name": "Has announced",
+      "description": "Records that a run's announcement was made now.",
+      "fields": {
+        "schedule_id": {
+          "name": "Schedule ID",
+          "description": "The schedule entry's ID."
+        }
+      }
+    },
+    "get_room_names": {
+      "name": "Get room names",
+      "description": "Returns the vacuum's room names."
+    },
+    "get_rooms": {
+      "name": "Get rooms",
+      "description": "Returns the vacuum's rooms with their numbers and segments."
+    },
+    "add_room": {
+      "name": "Add room",
+      "description": "Adds a room to the vacuum's room map.",
+      "fields": {
+        "room_name": {
+          "name": "Room name",
+          "description": "The room's name."
+        },
+        "segment": {
+          "name": "Segment",
+          "description": "The room's segment ID on the vacuum's map."
+        }
+      }
+    },
+    "update_room": {
+      "name": "Update room",
+      "description": "Renames a room or changes its segment.",
+      "fields": {
+        "room_number": {
+          "name": "Room number",
+          "description": "The room's number."
+        },
+        "room_name": {
+          "name": "Room name",
+          "description": "The room's name."
+        },
+        "segment": {
+          "name": "Segment",
+          "description": "The room's segment ID on the vacuum's map."
+        }
+      }
+    },
+    "delete_room": {
+      "name": "Delete room",
+      "description": "Deletes a room that no schedule entry uses.",
+      "fields": {
+        "room_number": {
+          "name": "Room number",
+          "description": "The room's number."
+        }
+      }
+    }
+  }
+}
