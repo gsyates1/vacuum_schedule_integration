@@ -1,6 +1,6 @@
 # Vacuum Schedule — Design Specification
 
-Status: approved design, version 1. Implementation has not started.
+Status: approved design, version 1. The integration is being built; the cards are not started yet.
 
 ## 1. Scope
 
@@ -67,7 +67,7 @@ A room can't be deleted while any schedule entry for that vacuum uses it.
 
 | Field | How it's worked out |
 |---|---|
-| Run Window Start | The next occurrence of Day of Week at Run Time whose window hasn't ended and whose Effective Clean Mode isn't a skip (see 2.4). |
+| Run Window Start | The next occurrence of Day of Week at Run Time whose window hasn't ended, which hasn't already run (Last Run is earlier than its start), and whose Effective Clean Mode isn't a skip (see 2.4). Once a run is recorded, the next run moves straight to the following occurrence. |
 | Run Window End | Run Window Start + Run Window. |
 | Announce Window Start | Run Window Start − Announce Offset. Not set if Announce Offset is 0. |
 | Announce Window End | Run Window Start. |
@@ -85,6 +85,7 @@ For an occurrence of the entry starting at time *S*:
 
 - **Vacuuming is due** if Last Vacuumed is empty, or at least `7 × Vac Frequency` calendar days separate the date of Last Vacuumed and the date of *S*.
 - **Mopping is due** if Last Mopped is empty, or at least `7 × Mop Frequency` calendar days separate the date of Last Mopped and the date of *S*.
+- A clean earlier on the same day as *S* doesn't block it. This only happens when an entry that already ran is moved later the same day, and it then runs again.
 
 The Effective Clean Mode for that occurrence:
 
@@ -155,6 +156,8 @@ The events keep firing until the handler calls `has_announced` or `has_run`. Tha
 
 Every action targets one schedule sensor. Every action raises `ServiceValidationError` on failure.
 
+Responses are objects, as Home Assistant requires; datetimes are ISO strings.
+
 **Schedule actions:**
 
 | Action | Parameters | Returns |
@@ -169,8 +172,8 @@ Every action targets one schedule sensor. Every action raises `ServiceValidation
 
 | Action | Parameters | Returns |
 |---|---|---|
-| `get_room_names` | — | room names, sorted |
-| `get_rooms` | — | `[{room_number, room_name, segment}]` |
+| `get_room_names` | — | `{room_names: [...]}`, sorted |
+| `get_rooms` | — | `{rooms: [{room_number, room_name, segment}]}` |
 | `add_room` | `room_name`, `segment` | the new room |
 | `update_room` | `room_number`, `room_name` and/or `segment` | the updated room |
 | `delete_room` | `room_number` | — (refused if a schedule entry uses the room) |
