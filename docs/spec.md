@@ -1,6 +1,6 @@
 # Vacuum Schedule — Design Specification
 
-Status: approved design, version 1. The integration is being built; the cards are not started yet.
+Status: approved design, version 1. The integration and both cards are built; not yet tested in a live Home Assistant.
 
 ## 1. Scope
 
@@ -182,6 +182,8 @@ Responses are objects, as Home Assistant requires; datetimes are ISO strings.
 
 Both cards:
 
+- Are plain custom elements in one file, `frontend/vacuum-schedule-cards.js`, with no dependencies. The integration serves it and loads it on every dashboard, so no dashboard resource needs adding. Dialogs use the browser's native `<dialog>` and form controls, styled with theme variables.
+- Appear in the dashboard's card picker and have a visual editor for their entity.
 - Are styled to match Mushroom cards: they use the theme and Mushroom CSS variables, rounded tiles, and the same icon and text styling. They fall back to theme defaults when Mushroom isn't installed.
 - Work in the sections layout. With **Rows on "auto"** the card grows to fit its rows. With **a fixed row count** set on the layout tab, the card fills exactly that height, the header row stays fixed, and the rows scroll beneath it.
 - Show errors returned by the integration in the dialog that caused them.

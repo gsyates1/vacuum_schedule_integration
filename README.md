@@ -25,7 +25,8 @@ Each vacuum gets a sensor named **`<vacuum name> Schedule`**. Its state is the s
 
 ## Setting up rooms
 
-Add a **Vacuum Room Map** card to any dashboard, pick a vacuum at the top, and add its rooms:
+Add a **Vacuum Room Map** card (`type: custom:vacuum-room-map-card`) to any dashboard, pick a vacuum at the top, and add its rooms. Optionally set `entity` to the schedule sensor of the vacuum it should show first.
+
 
 - **Room Name**: any name you like. You can rename a room later without affecting its schedules.
 - **Segment**: the room's ID on the vacuum's map. This is the number your vacuum's integration uses to clean a single room.
@@ -36,7 +37,14 @@ A room can't be deleted while a schedule uses it.
 
 ## Scheduling runs
 
-Add a **Vacuum Schedule** card and choose the vacuum's schedule sensor.
+Add a **Vacuum Schedule** card and choose the vacuum's schedule sensor. In YAML:
+
+```yaml
+type: custom:vacuum-schedule-card
+entity: sensor.my_vacuum_schedule
+```
+
+In a sections dashboard the card grows to fit its rows. To give it a fixed height instead, set **Rows** on the card's layout tab; the rows then scroll inside the card.
 
 The table lists one row per run, Sunday first:
 

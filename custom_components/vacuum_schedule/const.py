@@ -12,6 +12,9 @@ DEFAULT_RUN_WINDOW = 60
 
 STORAGE_VERSION = 1
 
+CARDS_FILE = "vacuum-schedule-cards.js"
+CARDS_URL = f"/{DOMAIN}/{CARDS_FILE}"
+
 EVENT_RUN = "vacuum_schedule_run"
 EVENT_ANNOUNCE = "vacuum_schedule_announce"
 
