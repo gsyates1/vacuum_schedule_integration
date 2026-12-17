@@ -112,14 +112,16 @@ const STYLES = `
     gap: var(--vs-gap, 8px);
     align-items: stretch;
   }
+  /* Headings use the Mushroom title card's subtitle style. */
   .header {
     flex: none;
-    align-items: end;
+    align-items: center;
     padding: 0 0 var(--vs-gap, 8px);
-    color: var(--secondary-text-color);
-    font-size: var(--mush-card-secondary-font-size, 12px);
-    font-weight: var(--mush-card-secondary-font-weight, 500);
-    letter-spacing: 0.4px;
+    color: var(--mush-subtitle-color, var(--secondary-text-color));
+    font-size: var(--mush-subtitle-font-size, 16px);
+    font-weight: var(--mush-subtitle-font-weight, normal);
+    line-height: var(--mush-subtitle-line-height, 24px);
+    letter-spacing: var(--mush-subtitle-letter-spacing, 0px);
   }
   .header .last { display: flex; align-items: center; justify-content: space-between; }
   .body {
