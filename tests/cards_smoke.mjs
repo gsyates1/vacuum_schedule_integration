@@ -10,6 +10,11 @@ const dom = new JSDOM(`<!DOCTYPE html><body></body>`, { runScripts: "outside-onl
 const w = dom.window;
 w.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
 w.HTMLDialogElement.prototype.close = function () { this.open = false; };
+// Home Assistant's frontend replaces form.elements with a collection whose
+// iterator throws; do the same so the cards can't depend on it.
+Object.defineProperty(w.HTMLFormElement.prototype, "elements", {
+  get() { return { [Symbol.iterator]() { throw new Error("Method not implemented."); } }; },
+});
 w.eval(code);
 const tick = () => new Promise((r) => setTimeout(r, 0));
 let fails = 0;
@@ -60,7 +65,7 @@ let c = calls.at(-1);
 ok(c.service === "update_schedule" && c.service_data.enabled === false && c.target.entity_id === "sensor.robot_schedule", "toggle calls update_schedule enabled=false");
 
 rows[0].querySelector('[data-action="edit"]').click(); await tick(); await tick();
-const dlg = root.querySelector("dialog"); const f = Object.fromEntries([...root.querySelector("form").elements].filter(e=>e.name).map(e=>[e.name,e]));
+const dlg = root.querySelector("dialog"); const f = Object.fromEntries([...root.querySelector("form").querySelectorAll("[name]")].map(e=>[e.name,e]));
 ok(dlg.open && root.querySelector("h2").textContent === "Edit schedule", "edit dialog open");
 ok(f.room_name.value === "Great Room" && f.room_name.options.length === 2, "room select populated and selected");
 ok(f.announcement.value === "Pick up <toys>", "announcement loaded");
@@ -99,7 +104,7 @@ ok(mr.querySelector(".picker select").value === "sensor.robot_schedule", "vacuum
 const mrows = mr.querySelectorAll(".row");
 ok(mrows.length === 1 && mrows[0].textContent.replace(/\s+/g, " ").trim() === "1 Great Room 16", "room row rendered");
 mr.querySelector(".add").click();
-const mf = Object.fromEntries([...mr.querySelector("form").elements].filter(e=>e.name).map(e=>[e.name,e]));
+const mf = Object.fromEntries([...mr.querySelector("form").querySelectorAll("[name]")].map(e=>[e.name,e]));
 ok(mr.querySelector(".number-field").hidden, "room number hidden when adding");
 mf.room_name.value = "  Laundry "; mf.segment.value = "21";
 mr.querySelector(".save").click(); await tick(); await tick();

@@ -54,9 +54,13 @@ function scheduleSensors(hass) {
     .sort();
 }
 
-/** Map a form's named controls by name. */
+/**
+ * Map a form's named controls by name. Uses querySelectorAll rather than
+ * form.elements: Home Assistant's frontend replaces form.elements with a
+ * polyfill whose iterator throws "Method not implemented."
+ */
 function formFields(form) {
-  return Object.fromEntries([...form.elements].filter((el) => el.name).map((el) => [el.name, el]));
+  return Object.fromEntries([...form.querySelectorAll("[name]")].map((el) => [el.name, el]));
 }
 
 function fireConfigChanged(el, config) {
